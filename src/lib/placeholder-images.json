@@ -1,3 +1,100 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "Abstract network of interconnected nodes representing collaboration and technology.",
+      "imageUrl": "https://picsum.photos/seed/hero/1920/1080",
+      "imageHint": "network collaboration"
+    },
+    {
+      "id": "freelancer1",
+      "description": "Portrait of a female web developer.",
+      "imageUrl": "https://picsum.photos/seed/f1/200/200",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "freelancer2",
+      "description": "Portrait of a male graphic designer.",
+      "imageUrl": "https://picsum.photos/seed/f2/200/200",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "freelancer3",
+      "description": "Portrait of a female data scientist.",
+      "imageUrl": "https://picsum.photos/seed/f3/200/200",
+      "imageHint": "woman professional"
+    },
+    {
+      "id": "freelancer4",
+      "description": "Portrait of a male content writer.",
+      "imageUrl": "https://picsum.photos/seed/f4/200/200",
+      "imageHint": "man professional"
+    },
+    {
+      "id": "freelancer5",
+      "description": "Portrait of a person working on a laptop.",
+      "imageUrl": "https://picsum.photos/seed/f5/200/200",
+      "imageHint": "person laptop"
+    },
+    {
+      "id": "freelancer6",
+      "description": "Portrait of a smiling person.",
+      "imageUrl": "https://picsum.photos/seed/f6/200/200",
+      "imageHint": "person smiling"
+    },
+    {
+      "id": "freelancer7",
+      "description": "Portrait of a professional in an office setting.",
+      "imageUrl": "https://picsum.photos/seed/f7/200/200",
+      "imageHint": "professional office"
+    },
+    {
+      "id": "freelancer8",
+      "description": "Headshot of a creative individual.",
+      "imageUrl": "https://picsum.photos/seed/f8/200/200",
+      "imageHint": "creative headshot"
+    },
+    {
+      "id": "company1",
+      "description": "Abstract logo for a tech company.",
+      "imageUrl": "https://picsum.photos/seed/c1/100/100",
+      "imageHint": "abstract logo"
+    },
+    {
+      "id": "company2",
+      "description": "Geometric logo for a design studio.",
+      "imageUrl": "https://picsum.photos/seed/c2/100/100",
+      "imageHint": "geometric logo"
+    },
+    {
+      "id": "company3",
+      "description": "Minimalist logo for a marketing agency.",
+      "imageUrl": "https://picsum.photos/seed/c3/100/100",
+      "imageHint": "minimalist logo"
+    },
+    {
+      "id": "company4",
+      "description": "Bold logo for a startup.",
+      "imageUrl": "https://picsum.photos/seed/c4/100/100",
+      "imageHint": "bold logo"
+    },
+    {
+      "id": "portfolio1",
+      "description": "Screenshot of a modern website design.",
+      "imageUrl": "https://picsum.photos/seed/p1/600/400",
+      "imageHint": "website design"
+    },
+    {
+      "id": "portfolio2",
+      "description": "Infographic showing data visualization.",
+      "imageUrl": "https://picsum.photos/seed/p2/600/400",
+      "imageHint": "data visualization"
+    },
+    {
+      "id": "portfolio3",
+      "description": "Collection of branding materials.",
+      "imageUrl": "https://picsum.photos/seed/p3/600/400",
+      "imageHint": "branding materials"
+    }
+  ]
 }
