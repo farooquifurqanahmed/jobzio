@@ -1,0 +1,269 @@
+{
+  "entities": {
+    "UserAccount": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserAccount",
+      "type": "object",
+      "description": "Represents a user account for both freelancers and employers.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user account."
+        },
+        "name": {
+          "type": "string",
+          "description": "The user's full name."
+        },
+        "mobileNumber": {
+          "type": "string",
+          "description": "The user's mobile phone number."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "country": {
+          "type": "string",
+          "description": "The user's country of residence."
+        },
+        "state": {
+          "type": "string",
+          "description": "The user's state of residence."
+        },
+        "district": {
+          "type": "string",
+          "description": "The user's district of residence."
+        },
+        "town": {
+          "type": "string",
+          "description": "The user's town of residence."
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "description": "The user's date of birth.",
+          "format": "date-time"
+        },
+        "userType": {
+          "type": "string",
+          "description": "The type of user: 'freelancer' or 'employer'."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "mobileNumber",
+        "email",
+        "country",
+        "state",
+        "district",
+        "town",
+        "dateOfBirth",
+        "userType"
+      ]
+    },
+    "JobPost": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "JobPost",
+      "type": "object",
+      "description": "Represents a job posting by an employer.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the job post."
+        },
+        "employerId": {
+          "type": "string",
+          "description": "Reference to UserAccount representing the employer. (Relationship: UserAccount 1:N JobPost)"
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the job posting."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the job."
+        },
+        "requirements": {
+          "type": "string",
+          "description": "Requirements for the job."
+        },
+        "salaryInformation": {
+          "type": "string",
+          "description": "Salary information for the job."
+        },
+        "location": {
+          "type": "string",
+          "description": "The location of the job."
+        },
+        "skills": {
+          "type": "array",
+          "description": "Skills required for the job.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "employerId",
+        "title",
+        "description",
+        "requirements",
+        "salaryInformation",
+        "location",
+        "skills"
+      ]
+    },
+    "FreelancerProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FreelancerProfile",
+      "type": "object",
+      "description": "Represents a freelancer's profile.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the freelancer profile."
+        },
+        "userAccountId": {
+          "type": "string",
+          "description": "Reference to UserAccount representing the freelancer. (Relationship: UserAccount 1:1 FreelancerProfile)"
+        },
+        "skills": {
+          "type": "array",
+          "description": "List of skills possessed by the freelancer.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "experience": {
+          "type": "string",
+          "description": "The freelancer's work experience."
+        },
+        "portfolio": {
+          "type": "string",
+          "description": "URL to the freelancer's portfolio.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "userAccountId",
+        "skills",
+        "experience",
+        "portfolio"
+      ]
+    },
+    "Message": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Message",
+      "type": "object",
+      "description": "Represents a message exchanged between users.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the message."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "Reference to UserAccount representing the sender."
+        },
+        "receiverId": {
+          "type": "string",
+          "description": "Reference to UserAccount representing the receiver."
+        },
+        "content": {
+          "type": "string",
+          "description": "The content of the message."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The timestamp of when the message was sent.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "senderId",
+        "receiverId",
+        "content",
+        "timestamp"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/user_accounts/{userId}",
+        "definition": {
+          "entityName": "UserAccount",
+          "schema": {
+            "$ref": "#/backend/entities/UserAccount"
+          },
+          "description": "Stores user account information for both employers and freelancers. The 'userId' parameter is the unique identifier for the user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "Unique identifier for the user account."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/job_posts/{jobPostId}",
+        "definition": {
+          "entityName": "JobPost",
+          "schema": {
+            "$ref": "#/backend/entities/JobPost"
+          },
+          "description": "Stores job postings created by employers. Includes the 'employerId' to reference the user account of the employer who created the job post. The 'jobPostId' parameter is the unique identifier for the job post.",
+          "params": [
+            {
+              "name": "jobPostId",
+              "description": "Unique identifier for the job post."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/freelancer_profiles/{profileId}",
+        "definition": {
+          "entityName": "FreelancerProfile",
+          "schema": {
+            "$ref": "#/backend/entities/FreelancerProfile"
+          },
+          "description": "Stores freelancer profiles, linking back to the user account using the 'userAccountId'. The 'profileId' parameter is the unique identifier for the freelancer profile.",
+          "params": [
+            {
+              "name": "profileId",
+              "description": "Unique identifier for the freelancer profile."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/messages/{messageId}",
+        "definition": {
+          "entityName": "Message",
+          "schema": {
+            "$ref": "#/backend/entities/Message"
+          },
+          "description": "Stores messages exchanged between users, with 'senderId' and 'receiverId' referencing user accounts. The 'messageId' parameter is the unique identifier for the message.",
+          "params": [
+            {
+              "name": "messageId",
+              "description": "Unique identifier for the message."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support the Jobzio application, focusing on job postings, freelancer profiles, and direct messaging.  User accounts are stored in `/user_accounts/{userId}`, with each user having a unique ID.  Job postings are stored in `/job_posts/{jobPostId}` and include the `employerId` to link back to the employer's user account. Freelancer profiles are stored in `/freelancer_profiles/{profileId}` and link back to the user account via `userAccountId`. Messages are stored in `/messages/{messageId}` and reference both sender and receiver user accounts.  Authorization Independence is achieved through path-based ownership for user accounts and their related data (jobs created, freelancer profiles).  The `employerId` in the `job_posts` collection allows for secure listing of jobs created by a specific employer, fulfilling the QAP requirement.  The `userAccountId` in the `freelancer_profiles` allows for secure listing of profiles created by a specific user."
+  }
+}
