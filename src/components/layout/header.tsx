@@ -8,6 +8,7 @@ import {
   LogOut,
   Menu,
   Sparkles,
+  UserPlus,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -98,9 +99,12 @@ export function Header() {
                 <span className="font-bold font-headline text-lg">Jobzio</span>
               </Link>
           </div>
-          <div className="flex items-center gap-4">
-            <Button asChild>
-                <Link href="/jobs/new">Post a Job</Link>
+          <div className="flex items-center gap-2">
+            <Button asChild variant="outline" size="sm">
+                <Link href="/signup">
+                  <UserPlus className="mr-2 h-4 w-4" />
+                  Sign Up
+                </Link>
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
