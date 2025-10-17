@@ -80,14 +80,22 @@ export function Certifications({ isEditing }: CertificationsFormProps) {
                 issuer: cert.issuer,
                 certificationName: cert.name,
             });
-
-            form.setValue(`certifications.${index}.isVerified`, result.isVerified);
-            form.setValue(`certifications.${index}.verificationReason`, result.reason);
-            toast({
-                title: `Verification ${result.isVerified ? 'Successful' : 'Failed'}`,
-                description: result.reason,
-                variant: result.isVerified ? 'default' : 'destructive'
-            });
+            
+            if (result.isVerified) {
+                form.setValue(`certifications.${index}.isVerified`, true);
+                form.setValue(`certifications.${index}.verificationReason`, result.reason);
+                toast({
+                    title: 'Verification Successful',
+                    description: result.reason,
+                });
+            } else {
+                remove(index);
+                toast({
+                    title: 'Verification Failed',
+                    description: `${result.reason} The certificate has been removed.`,
+                    variant: 'destructive',
+                });
+            }
             setIsVerifying(null);
         };
     } catch (error) {
