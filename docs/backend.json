@@ -37,7 +37,7 @@
         },
         "town": {
           "type": "string",
-          "description": "The user's town of residence."
+          "description": "The user's town/city of residence."
         },
         "dateOfBirth": {
           "type": "string",
@@ -74,7 +74,7 @@
         },
         "employerId": {
           "type": "string",
-          "description": "Reference to UserAccount representing the employer. (Relationship: UserAccount 1:N JobPost)"
+          "description": "Reference to UserAccount representing the employer."
         },
         "title": {
           "type": "string",
@@ -84,17 +84,14 @@
           "type": "string",
           "description": "Detailed description of the job."
         },
-        "requirements": {
-          "type": "string",
-          "description": "Requirements for the job."
-        },
-        "salaryInformation": {
-          "type": "string",
-          "description": "Salary information for the job."
+        "jobType": {
+            "type": "string",
+            "enum": ["onsite", "remote"],
+            "description": "The type of job: onsite or remote."
         },
         "location": {
           "type": "string",
-          "description": "The location of the job."
+          "description": "The location of the job (required for onsite jobs)."
         },
         "skills": {
           "type": "array",
@@ -102,6 +99,10 @@
           "items": {
             "type": "string"
           }
+        },
+        "salaryInformation": {
+            "type": "string",
+            "description": "Salary information for the job."
         }
       },
       "required": [
@@ -109,9 +110,7 @@
         "employerId",
         "title",
         "description",
-        "requirements",
-        "salaryInformation",
-        "location",
+        "jobType",
         "skills"
       ]
     },
@@ -123,11 +122,16 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the freelancer profile."
+          "description": "Unique identifier for the freelancer profile, same as userAccountId."
         },
         "userAccountId": {
           "type": "string",
-          "description": "Reference to UserAccount representing the freelancer. (Relationship: UserAccount 1:1 FreelancerProfile)"
+          "description": "Reference to UserAccount representing the freelancer."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["onsite", "remote"],
+          "description": "The category of the freelancer: 'onsite' or 'remote'."
         },
         "skills": {
           "type": "array",
@@ -141,17 +145,33 @@
           "description": "The freelancer's work experience."
         },
         "portfolio": {
-          "type": "string",
-          "description": "URL to the freelancer's portfolio.",
-          "format": "uri"
+          "type": "array",
+          "description": "List of URLs to the freelancer's portfolio items.",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "certifications": {
+            "type": "array",
+            "description": "List of certifications held by the freelancer.",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {"type": "string"},
+                    "issuer": {"type": "string"},
+                    "url": {"type": "string", "format": "uri"},
+                    "isVerified": {"type": "boolean"}
+                },
+                "required": ["name", "issuer"]
+            }
         }
       },
       "required": [
         "id",
         "userAccountId",
-        "skills",
-        "experience",
-        "portfolio"
+        "category",
+        "skills"
       ]
     },
     "Message": {
@@ -222,7 +242,7 @@
           "schema": {
             "$ref": "#/backend/entities/JobPost"
           },
-          "description": "Stores job postings created by employers. Includes the 'employerId' to reference the user account of the employer who created the job post. The 'jobPostId' parameter is the unique identifier for the job post.",
+          "description": "Stores job postings created by employers. The 'jobPostId' parameter is the unique identifier for the job post.",
           "params": [
             {
               "name": "jobPostId",
@@ -238,11 +258,11 @@
           "schema": {
             "$ref": "#/backend/entities/FreelancerProfile"
           },
-          "description": "Stores freelancer profiles, linking back to the user account using the 'userAccountId'. The 'profileId' parameter is the unique identifier for the freelancer profile.",
+          "description": "Stores freelancer profiles, linking back to the user account. The 'profileId' is the same as the user's ID.",
           "params": [
             {
               "name": "profileId",
-              "description": "Unique identifier for the freelancer profile."
+              "description": "Unique identifier for the freelancer profile, same as the user's ID."
             }
           ]
         }
@@ -254,7 +274,7 @@
           "schema": {
             "$ref": "#/backend/entities/Message"
           },
-          "description": "Stores messages exchanged between users, with 'senderId' and 'receiverId' referencing user accounts. The 'messageId' parameter is the unique identifier for the message.",
+          "description": "Stores messages exchanged between users. The 'messageId' is the unique identifier for the message.",
           "params": [
             {
               "name": "messageId",
@@ -264,6 +284,6 @@
         }
       }
     ],
-    "reasoning": "The Firestore structure is designed to support the Jobzio application, focusing on job postings, freelancer profiles, and direct messaging.  User accounts are stored in `/user_accounts/{userId}`, with each user having a unique ID.  Job postings are stored in `/job_posts/{jobPostId}` and include the `employerId` to link back to the employer's user account. Freelancer profiles are stored in `/freelancer_profiles/{profileId}` and link back to the user account via `userAccountId`. Messages are stored in `/messages/{messageId}` and reference both sender and receiver user accounts.  Authorization Independence is achieved through path-based ownership for user accounts and their related data (jobs created, freelancer profiles).  The `employerId` in the `job_posts` collection allows for secure listing of jobs created by a specific employer, fulfilling the QAP requirement.  The `userAccountId` in the `freelancer_profiles` allows for secure listing of profiles created by a specific user."
+    "reasoning": "The Firestore structure is updated to support distinct freelancer categories ('onsite', 'remote') and job types, which is crucial for search and matching functionality. The FreelancerProfile now includes a 'category' and a 'certifications' array. JobPost has a 'jobType'. UserAccount's 'town' field is clarified to be the primary city/town for location-based matching for onsite jobs. This structure ensures that user data, job postings, and freelancer profiles are logically separated and can be queried efficiently while maintaining security through path-based ownership."
   }
 }

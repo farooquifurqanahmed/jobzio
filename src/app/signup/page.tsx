@@ -32,6 +32,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { countries, states, districts } from '@/lib/locations';
 import { useToast } from '@/hooks/use-toast';
 import { initiateEmailSignUp, useAuth } from '@/firebase';
+import { cn } from '@/lib/utils';
 
 const accountSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -50,6 +51,7 @@ const accountSchema = z.object({
   userType: z.enum(['freelancer', 'employer'], {
     required_error: 'You need to select an account type.',
   }),
+  freelancerCategory: z.enum(['onsite', 'remote']).optional(),
 });
 
 type AccountFormData = z.infer<typeof accountSchema>;
@@ -73,8 +75,14 @@ export default function SignUpPage() {
       userType: 'freelancer',
     },
   });
+  
+  const userType = form.watch('userType');
 
   const onSubmit = (data: AccountFormData) => {
+    if (data.userType === 'freelancer' && !data.freelancerCategory) {
+        form.setError('freelancerCategory', { type: 'manual', message: 'Please select a freelancer category.' });
+        return;
+    }
     // In a real app, you would also save the additional user data to Firestore
     // associated with the created user's UID.
     initiateEmailSignUp(auth, data.email, data.password);
@@ -249,9 +257,9 @@ export default function SignUpPage() {
                     name="town"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Town</FormLabel>
+                        <FormLabel>Town / City</FormLabel>
                         <FormControl>
-                          <Input placeholder="Your town" {...field} />
+                          <Input placeholder="Your town or city" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -281,7 +289,7 @@ export default function SignUpPage() {
                         <RadioGroup
                           onValueChange={field.onChange}
                           defaultValue={field.value}
-                          className="flex flex-col space-y-1"
+                          className="flex items-center space-x-6"
                         >
                           <FormItem className="flex items-center space-x-3 space-y-0">
                             <FormControl>
@@ -305,6 +313,42 @@ export default function SignUpPage() {
                     </FormItem>
                   )}
                 />
+                <div className={cn("transition-all duration-300 ease-in-out", userType === 'freelancer' ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 overflow-hidden')}>
+                    <FormField
+                      control={form.control}
+                      name="freelancerCategory"
+                      render={({ field }) => (
+                        <FormItem className="space-y-3">
+                          <FormLabel>Freelancer Category</FormLabel>
+                          <FormControl>
+                            <RadioGroup
+                              onValueChange={field.onChange}
+                              defaultValue={field.value}
+                              className="flex items-center space-x-6"
+                            >
+                              <FormItem className="flex items-center space-x-3 space-y-0">
+                                <FormControl>
+                                  <RadioGroupItem value="remote" />
+                                </FormControl>
+                                <FormLabel className="font-normal">
+                                  Remote / Digital Services
+                                </FormLabel>
+                              </FormItem>
+                              <FormItem className="flex items-center space-x-3 space-y-0">
+                                <FormControl>
+                                  <RadioGroupItem value="onsite" />
+                                </FormControl>
+                                <FormLabel className="font-normal">
+                                  On-site Services
+                                </FormLabel>
+                              </FormItem>
+                            </RadioGroup>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                </div>
                 <Button type="submit" size="lg" className="w-full">
                   Create Account
                 </Button>
