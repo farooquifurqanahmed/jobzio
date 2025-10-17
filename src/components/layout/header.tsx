@@ -1,3 +1,6 @@
+
+'use client';
+
 import Link from 'next/link';
 import {
   Briefcase,
@@ -9,6 +12,7 @@ import {
   Menu,
   Sparkles,
   UserPlus,
+  LogIn
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -28,10 +32,19 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { currentUser } from '@/lib/placeholder-data';
+import { useAuth, useUser } from '@/firebase';
+import { Skeleton } from '../ui/skeleton';
 
 
 export function Header() {
-  const userAvatar = PlaceHolderImages.find(p => p.id === currentUser.avatarId);
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  
+  const userAvatar = user ? PlaceHolderImages.find(p => p.id === currentUser.avatarId) : null;
+
+  const handleLogout = async () => {
+    await auth.signOut();
+  };
   
   const navItems = [
     { href: '/jobs', label: 'Find Jobs', icon: Briefcase },
@@ -100,44 +113,57 @@ export function Header() {
               </Link>
           </div>
           <div className="flex items-center gap-2">
-            <Button asChild variant="outline" size="sm">
-                <Link href="/signup">
-                  <UserPlus className="mr-2 h-4 w-4" />
-                  Sign Up
-                </Link>
-            </Button>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-                  <Avatar className="h-8 w-8">
-                     {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={currentUser.name} data-ai-hint="person portrait" />}
-                    <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56" align="end" forceMount>
-                <DropdownMenuLabel className="font-normal">
-                  <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-medium leading-none">{currentUser.name}</p>
-                    <p className="text-xs leading-none text-muted-foreground">
-                      {currentUser.tagline.substring(0,25)}...
-                    </p>
-                  </div>
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link href="/profile">
-                    <User className="mr-2 h-4 w-4" />
-                    <span>Profile</span>
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  <LogOut className="mr-2 h-4 w-4" />
-                  <span>Log out</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+             {isUserLoading && <Skeleton className="h-8 w-8 rounded-full" />}
+             {!isUserLoading && !user && (
+                <>
+                    <Button asChild variant="ghost" size="sm">
+                        <Link href="/login">
+                            <LogIn className="mr-2 h-4 w-4" />
+                            Log In
+                        </Link>
+                    </Button>
+                    <Button asChild variant="outline" size="sm">
+                        <Link href="/signup">
+                        <UserPlus className="mr-2 h-4 w-4" />
+                        Sign Up
+                        </Link>
+                    </Button>
+                </>
+             )}
+            {!isUserLoading && user && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                    <Avatar className="h-8 w-8">
+                       {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={currentUser.name} data-ai-hint="person portrait" />}
+                      <AvatarFallback>{user.email?.charAt(0).toUpperCase() || 'U'}</AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56" align="end" forceMount>
+                  <DropdownMenuLabel className="font-normal">
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-sm font-medium leading-none">{user.displayName || user.email}</p>
+                      <p className="text-xs leading-none text-muted-foreground">
+                        {currentUser.tagline.substring(0,25)}...
+                      </p>
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link href="/profile">
+                      <User className="mr-2 h-4 w-4" />
+                      <span>Profile</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleLogout}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Log out</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </div>
         </div>
       </div>
