@@ -25,21 +25,21 @@ export const allJobs: Job[] = [
   },
   {
     id: '3',
-    title: 'Backend Go Developer',
-    companyName: 'DataStream LLC',
+    title: 'Licensed Electrician',
+    companyName: 'Bright Spark Electrical',
     companyLogoId: 'company3',
-    location: 'Remote',
-    salary: '$60 - $80 / hour',
+    location: 'Austin, TX',
+    salary: '$45 - $60 / hour',
     type: 'Contract',
-    description: 'We need an experienced Backend Developer proficient in Go to help build and scale our data processing pipelines. This is a 6-month contract with a possibility of extension.',
-    requirements: ['Go (Golang)', 'PostgreSQL', 'Docker', 'Kubernetes', 'Microservices'],
+    description: 'Seeking a certified and experienced electrician for residential and commercial projects in the Austin area. Must be reliable and adhere to safety standards.',
+    requirements: ['Journeyman License', 'NEC Knowledge', 'Wiring', 'Troubleshooting', '5+ years experience'],
   },
   {
     id: '4',
     title: 'Digital Marketing Manager',
     companyName: 'MarketBoost',
     companyLogoId: 'company4',
-    location: 'San Francisco, CA',
+    location: 'Remote',
     salary: '$100,000 - $130,000',
     type: 'Full-time',
     description: 'Join our marketing team to lead our digital marketing strategies. You will be responsible for SEO, SEM, social media, and email marketing campaigns to drive growth and brand awareness.',
@@ -47,14 +47,14 @@ export const allJobs: Job[] = [
   },
     {
     id: '5',
-    title: 'Part-time Content Writer',
-    companyName: 'Innovate Inc.',
+    title: 'Master Plumber',
+    companyName: 'Pro-Flow Plumbing',
     companyLogoId: 'company1',
-    location: 'Remote',
-    salary: '$30 - $45 / hour',
-    type: 'Part-time',
-    description: 'We are seeking a creative Content Writer to produce high-quality articles, blog posts, and social media content for our tech-focused audience.',
-    requirements: ['Excellent writing skills', 'SEO knowledge', 'Experience with tech topics', 'Portfolio of published work'],
+    location: 'Chicago, IL',
+    salary: '$50 - $70 / hour',
+    type: 'Full-time',
+    description: 'Established plumbing company looking for a Master Plumber to lead our service team. Handle complex installations, repairs, and mentor junior plumbers.',
+    requirements: ['Master Plumber License', 'Pipe Fitting', 'Water Heaters', 'Drainage Systems', 'Supervisory Experience'],
   },
   {
     id: '6',
@@ -67,6 +67,28 @@ export const allJobs: Job[] = [
     description: 'Develop and maintain high-quality mobile applications for both iOS and Android using React Native. Collaborate with a team of developers and designers to build features for our flagship product.',
     requirements: ['React Native', 'JavaScript/TypeScript', 'Redux', 'REST APIs', '3+ years of mobile development'],
   },
+  {
+    id: '7',
+    title: 'Handyman & General Repair',
+    companyName: 'Fixit-Fast Services',
+    companyLogoId: 'company4',
+    location: 'Miami, FL',
+    salary: '$25 - $40 / hour',
+    type: 'Part-time',
+    description: 'We need a versatile and skilled handyman for various repair and maintenance tasks including painting, drywall repair, and minor carpentry. Flexible hours.',
+    requirements: ['General Repair Skills', 'Painting', 'Drywall', 'Own Tools', 'Good Communication'],
+  },
+  {
+    id: '8',
+    title: 'Backend Go Developer',
+    companyName: 'DataStream LLC',
+    companyLogoId: 'company3',
+    location: 'Remote',
+    salary: '$60 - $80 / hour',
+    type: 'Contract',
+    description: 'We need an experienced Backend Developer proficient in Go to help build and scale our data processing pipelines. This is a 6-month contract with a possibility of extension.',
+    requirements: ['Go (Golang)', 'PostgreSQL', 'Docker', 'Kubernetes', 'Microservices'],
+  }
 ];
 
 export const allFreelancers: Freelancer[] = [
@@ -179,7 +201,7 @@ export const allFreelancers: Freelancer[] = [
   },
 ];
 
-export const featuredJobs = allJobs.slice(0, 3);
+export const featuredJobs = allJobs.slice(0, 6);
 export const topFreelancers = allFreelancers.slice(0, 4);
 
 export const conversations: Conversation[] = [
