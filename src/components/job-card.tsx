@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { MapPin, DollarSign, Briefcase, ArrowRight } from 'lucide-react';
+import { MapPin, DollarSign, Briefcase } from 'lucide-react';
 import type { Job } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -13,6 +13,10 @@ interface JobCardProps {
 
 export function JobCard({ job }: JobCardProps) {
   const companyLogo = PlaceHolderImages.find(p => p.id === job.companyLogoId);
+
+  // Take the first requirement as the primary skill for the search query
+  const primarySkill = job.requirements.length > 0 ? job.requirements[0] : '';
+  const hireLink = `/freelancers?q=${encodeURIComponent(primarySkill)}`;
 
   return (
     <Card className="flex flex-col h-full">
@@ -60,7 +64,7 @@ export function JobCard({ job }: JobCardProps) {
           <Link href="/messages">Apply Now</Link>
         </Button>
         <Button asChild variant="secondary" className="w-full">
-          <Link href="/jobs/new">Hire</Link>
+          <Link href={hireLink}>Hire</Link>
         </Button>
       </CardFooter>
     </Card>
