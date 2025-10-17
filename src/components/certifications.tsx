@@ -105,7 +105,7 @@ export function Certifications({ isEditing }: CertificationsFormProps) {
     });
   };
 
-  if (!isEditing && watchedCertifications.length === 0) {
+  if (!isEditing && fields.length === 0) {
       return null;
   }
 

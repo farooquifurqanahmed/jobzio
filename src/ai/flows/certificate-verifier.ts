@@ -4,29 +4,11 @@
  * @fileOverview An AI flow for verifying the authenticity of a certificate.
  *
  * - verifyCertificate - A function that analyzes a certificate image and verifies its legitimacy.
- * - CertificateVerificationInput - The input type for the verifyCertificate function.
- * - CertificateVerificationOutput - The return type for the verifyCertificate function.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { CertificateVerificationInputSchema, CertificateVerificationOutputSchema, type CertificateVerificationInput, type CertificateVerificationOutput } from '@/lib/types';
 
-export const CertificateVerificationInputSchema = z.object({
-  certificateImage: z
-    .string()
-    .describe(
-      "A data URI of the certificate image to be verified. Must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
-    ),
-  issuer: z.string().describe('The name of the organization that issued the certificate.'),
-  certificationName: z.string().describe('The name of the certification.'),
-});
-export type CertificateVerificationInput = z.infer<typeof CertificateVerificationInputSchema>;
-
-export const CertificateVerificationOutputSchema = z.object({
-  isVerified: z.boolean().describe('Whether the certificate is deemed authentic or not.'),
-  reason: z.string().describe('A brief explanation of the verification result.'),
-});
-export type CertificateVerificationOutput = z.infer<typeof CertificateVerificationOutputSchema>;
 
 export async function verifyCertificate(
   input: CertificateVerificationInput
