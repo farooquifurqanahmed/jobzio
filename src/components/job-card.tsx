@@ -28,7 +28,9 @@ export function JobCard({ job }: JobCardProps) {
           />
         )}
         <div>
-          <CardTitle className="text-lg mb-1">{job.title}</CardTitle>
+          <CardTitle className="text-lg mb-1">
+            <Link href={`/jobs/${job.id}`} className="hover:underline">{job.title}</Link>
+          </CardTitle>
           <p className="text-sm text-muted-foreground">{job.companyName}</p>
         </div>
       </CardHeader>
@@ -53,11 +55,12 @@ export function JobCard({ job }: JobCardProps) {
           ))}
         </div>
       </CardContent>
-      <CardFooter>
+      <CardFooter className="flex gap-2">
         <Button asChild className="w-full">
-          <Link href={`/jobs/${job.id}`}>
-            View Details <ArrowRight className="ml-2 h-4 w-4" />
-          </Link>
+          <Link href="/messages">Apply Now</Link>
+        </Button>
+        <Button asChild variant="secondary" className="w-full">
+          <Link href="/jobs/new">Hire</Link>
         </Button>
       </CardFooter>
     </Card>
