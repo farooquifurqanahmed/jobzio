@@ -13,6 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { generateProfileSummary } from '@/ai/flows/profile-summary-generator';
+import { Certifications } from '@/components/certifications';
 
 const profileSchema = z.object({
   name: z.string().min(2, 'Name is required'),
@@ -81,97 +82,101 @@ export default function EditProfilePage() {
   return (
     <div className="bg-secondary py-8 md:py-12">
       <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-3xl">Edit Your Profile</CardTitle>
-            <CardDescription>Keep your profile up to date to attract the best opportunities.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Full Name</FormLabel>
-                        <FormControl>
-                          <Input {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="tagline"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Tagline / Professional Title</FormLabel>
-                        <FormControl>
-                          <Input placeholder="e.g., Expert Full-Stack Developer" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-                <FormField
-                  control={form.control}
-                  name="skills"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Skills</FormLabel>
-                      <FormControl>
-                        <Input placeholder="e.g., React, Node.js, TypeScript" {...field} />
-                      </FormControl>
-                      <p className="text-sm text-muted-foreground">Enter skills separated by commas.</p>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                
-                <FormField
-                  control={form.control}
-                  name="profileSummary"
-                  render={({ field }) => (
-                    <FormItem>
-                       <div className="flex justify-between items-center">
-                        <FormLabel>Profile Summary</FormLabel>
-                        <Button type="button" variant="outline" size="sm" onClick={handleGenerateSummary} disabled={isGenerating}>
-                           {isGenerating ? (
-                              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          ) : (
-                              <Sparkles className="mr-2 h-4 w-4" />
-                          )}
-                          AI Generate
-                        </Button>
-                      </div>
-                      <FormControl>
-                        <Textarea placeholder="Write a compelling summary about your skills and experience." className="min-h-[150px]" {...field} />
-                      </FormControl>
-                       <FormField
+        <div className="space-y-8">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-3xl">Edit Your Profile</CardTitle>
+                <CardDescription>Keep your profile up to date to attract the best opportunities.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <FormField
                         control={form.control}
-                        name="summaryPrompt"
+                        name="name"
                         render={({ field }) => (
-                          <FormItem className="mt-2">
-                             <FormControl>
-                                <Input placeholder="Or, give the AI a prompt to generate a summary... (optional)" {...field} />
-                             </FormControl>
+                          <FormItem>
+                            <FormLabel>Full Name</FormLabel>
+                            <FormControl>
+                              <Input {...field} />
+                            </FormControl>
+                            <FormMessage />
                           </FormItem>
                         )}
-                        />
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                
-                <Button type="submit" size="lg" className="w-full">Save Changes</Button>
-              </form>
-            </Form>
-          </CardContent>
-        </Card>
+                      />
+                      <FormField
+                        control={form.control}
+                        name="tagline"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Tagline / Professional Title</FormLabel>
+                            <FormControl>
+                              <Input placeholder="e.g., Expert Full-Stack Developer" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                    <FormField
+                      control={form.control}
+                      name="skills"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Skills</FormLabel>
+                          <FormControl>
+                            <Input placeholder="e.g., React, Node.js, TypeScript" {...field} />
+                          </FormControl>
+                          <p className="text-sm text-muted-foreground">Enter skills separated by commas.</p>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
+                    <FormField
+                      control={form.control}
+                      name="profileSummary"
+                      render={({ field }) => (
+                        <FormItem>
+                           <div className="flex justify-between items-center">
+                            <FormLabel>Profile Summary</FormLabel>
+                            <Button type="button" variant="outline" size="sm" onClick={handleGenerateSummary} disabled={isGenerating}>
+                               {isGenerating ? (
+                                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                              ) : (
+                                  <Sparkles className="mr-2 h-4 w-4" />
+                              )}
+                              AI Generate
+                            </Button>
+                          </div>
+                          <FormControl>
+                            <Textarea placeholder="Write a compelling summary about your skills and experience." className="min-h-[150px]" {...field} />
+                          </FormControl>
+                           <FormField
+                            control={form.control}
+                            name="summaryPrompt"
+                            render={({ field }) => (
+                              <FormItem className="mt-2">
+                                 <FormControl>
+                                    <Input placeholder="Or, give the AI a prompt to generate a summary... (optional)" {...field} />
+                                 </FormControl>
+                              </FormItem>
+                            )}
+                            />
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
+                    <Button type="submit" size="lg" className="w-full">Save Profile Changes</Button>
+                  </form>
+                </Form>
+              </CardContent>
+            </Card>
+
+            <Certifications isEditing={true} />
+        </div>
       </div>
     </div>
   );

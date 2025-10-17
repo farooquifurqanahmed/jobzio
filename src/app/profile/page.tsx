@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { MapPin, Star, Briefcase, Edit } from 'lucide-react';
+import { Certifications } from '@/components/certifications';
 
 export default function ProfilePage() {
   const freelancer = currentUser;
@@ -16,8 +17,8 @@ export default function ProfilePage() {
       <div className="container mx-auto px-4 md:px-6">
         
         <div className="grid md:grid-cols-3 gap-8">
-          <div className="md:col-span-2">
-            <Card className="mb-8">
+          <div className="md:col-span-2 space-y-8">
+            <Card>
               <CardHeader>
                 <div className="flex justify-between items-start">
                     <div className="flex flex-col md:flex-row items-start gap-6">
@@ -60,7 +61,7 @@ export default function ProfilePage() {
               </CardContent>
             </Card>
 
-            <Card className="mb-8">
+            <Card>
                 <CardHeader>
                     <CardTitle>Work Experience</CardTitle>
                 </CardHeader>
@@ -79,6 +80,8 @@ export default function ProfilePage() {
                     </div>
                 </CardContent>
             </Card>
+
+            <Certifications isEditing={false} />
 
              <Card>
                 <CardHeader>
