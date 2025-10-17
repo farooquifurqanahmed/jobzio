@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -47,11 +46,10 @@ const accountSchema = z.object({
   town: z.string().min(1, 'Town is required'),
   dateOfBirth: z.string().refine((val) => !isNaN(Date.parse(val)), {
     message: 'Invalid date format',
-  }),
-  userType: z.enum(['freelancer', 'employer'], {
+  }).optional(),
+  userType: z.enum(['freelancer-remote', 'freelancer-onsite', 'employer'], {
     required_error: 'You need to select an account type.',
   }),
-  freelancerCategory: z.enum(['onsite', 'remote']).optional(),
 });
 
 type AccountFormData = z.infer<typeof accountSchema>;
@@ -72,17 +70,13 @@ export default function SignUpPage() {
       district: '',
       town: '',
       dateOfBirth: '',
-      userType: 'freelancer',
+      userType: 'freelancer-remote',
     },
   });
   
   const userType = form.watch('userType');
 
   const onSubmit = (data: AccountFormData) => {
-    if (data.userType === 'freelancer' && !data.freelancerCategory) {
-        form.setError('freelancerCategory', { type: 'manual', message: 'Please select a freelancer category.' });
-        return;
-    }
     // In a real app, you would also save the additional user data to Firestore
     // associated with the created user's UID.
     initiateEmailSignUp(auth, data.email, data.password);
@@ -108,6 +102,49 @@ export default function SignUpPage() {
           <CardContent>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <FormField
+                  control={form.control}
+                  name="userType"
+                  render={({ field }) => (
+                    <FormItem className="space-y-3">
+                      <FormLabel>I want to...</FormLabel>
+                      <FormControl>
+                        <RadioGroup
+                          onValueChange={field.onChange}
+                          defaultValue={field.value}
+                          className="flex flex-col md:flex-row md:space-x-6 space-y-2 md:space-y-0"
+                        >
+                          <FormItem className="flex items-center space-x-3 space-y-0">
+                            <FormControl>
+                              <RadioGroupItem value="freelancer-remote" />
+                            </FormControl>
+                            <FormLabel className="font-normal">
+                              Offer Remote / Digital Services
+                            </FormLabel>
+                          </FormItem>
+                          <FormItem className="flex items-center space-x-3 space-y-0">
+                            <FormControl>
+                              <RadioGroupItem value="freelancer-onsite" />
+                            </FormControl>
+                            <FormLabel className="font-normal">
+                              Offer On-Site Services
+                            </FormLabel>
+                          </FormItem>
+                          <FormItem className="flex items-center space-x-3 space-y-0">
+                            <FormControl>
+                              <RadioGroupItem value="employer" />
+                            </FormControl>
+                            <FormLabel className="font-normal">
+                              Hire for a Project
+                            </FormLabel>
+                          </FormItem>
+                        </RadioGroup>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
                 <FormField
                   control={form.control}
                   name="name"
@@ -251,104 +288,38 @@ export default function SignUpPage() {
                     )}
                   />
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <FormField
-                    control={form.control}
-                    name="town"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Town / City</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Your town or city" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="dateOfBirth"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Date of Birth</FormLabel>
-                        <FormControl>
-                          <Input type="date" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-                <FormField
-                  control={form.control}
-                  name="userType"
-                  render={({ field }) => (
-                    <FormItem className="space-y-3">
-                      <FormLabel>I am a...</FormLabel>
-                      <FormControl>
-                        <RadioGroup
-                          onValueChange={field.onChange}
-                          defaultValue={field.value}
-                          className="flex items-center space-x-6"
-                        >
-                          <FormItem className="flex items-center space-x-3 space-y-0">
+                
+                <div className={cn("transition-all duration-300 ease-in-out", userType.startsWith('freelancer') ? 'max-h-[500px] opacity-100 space-y-6' : 'max-h-0 opacity-0 overflow-hidden')}>
+                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <FormField
+                        control={form.control}
+                        name="town"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Town / City</FormLabel>
                             <FormControl>
-                              <RadioGroupItem value="freelancer" />
+                              <Input placeholder="Your town or city" {...field} />
                             </FormControl>
-                            <FormLabel className="font-normal">
-                              Freelancer (looking for work)
-                            </FormLabel>
+                            <FormMessage />
                           </FormItem>
-                          <FormItem className="flex items-center space-x-3 space-y-0">
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="dateOfBirth"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Date of Birth</FormLabel>
                             <FormControl>
-                              <RadioGroupItem value="employer" />
+                              <Input type="date" {...field} />
                             </FormControl>
-                            <FormLabel className="font-normal">
-                              Employer (looking to hire)
-                            </FormLabel>
+                            <FormMessage />
                           </FormItem>
-                        </RadioGroup>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <div className={cn("transition-all duration-300 ease-in-out", userType === 'freelancer' ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 overflow-hidden')}>
-                    <FormField
-                      control={form.control}
-                      name="freelancerCategory"
-                      render={({ field }) => (
-                        <FormItem className="space-y-3">
-                          <FormLabel>Freelancer Category</FormLabel>
-                          <FormControl>
-                            <RadioGroup
-                              onValueChange={field.onChange}
-                              defaultValue={field.value}
-                              className="flex items-center space-x-6"
-                            >
-                              <FormItem className="flex items-center space-x-3 space-y-0">
-                                <FormControl>
-                                  <RadioGroupItem value="remote" />
-                                </FormControl>
-                                <FormLabel className="font-normal">
-                                  Remote / Digital Services
-                                </FormLabel>
-                              </FormItem>
-                              <FormItem className="flex items-center space-x-3 space-y-0">
-                                <FormControl>
-                                  <RadioGroupItem value="onsite" />
-                                </FormControl>
-                                <FormLabel className="font-normal">
-                                  On-site Services
-                                </FormLabel>
-                              </FormItem>
-                            </RadioGroup>
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                        )}
+                      />
+                    </div>
                 </div>
+
                 <Button type="submit" size="lg" className="w-full">
                   Create Account
                 </Button>
