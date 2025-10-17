@@ -1,3 +1,4 @@
+
 import type { Job, Freelancer, Conversation, Message } from './types';
 
 export const allJobs: Job[] = [
@@ -246,3 +247,5 @@ export const messages: Message[] = [
 ];
 
 export const currentUser = allFreelancers[0];
+
+    
