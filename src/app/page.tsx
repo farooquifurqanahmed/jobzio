@@ -7,12 +7,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Briefcase, Users, Bot, MessageSquare, ArrowRight, Search } from 'lucide-react';
+import { Briefcase, Users, Bot, MessageSquare, ArrowRight, Search, UserPlus, FileText, Handshake, Award, Quote } from 'lucide-react';
 import { JobCard } from '@/components/job-card';
 import { FreelancerCard } from '@/components/freelancer-card';
 import { featuredJobs, topFreelancers } from '@/lib/placeholder-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Input } from '@/components/ui/input';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero');
@@ -27,6 +28,27 @@ export default function Home() {
       router.push('/freelancers');
     }
   };
+  
+  const testimonials = [
+    {
+      name: 'Sarah K.',
+      role: 'Marketing Director, TechCorp',
+      quote: 'Jobzio made it incredibly easy to find a top-tier developer for our critical project. The AI matching was spot-on and saved us countless hours of searching.',
+      avatarId: 'testimonial1',
+    },
+    {
+      name: 'David L.',
+      role: 'Freelance UI/UX Designer',
+      quote: 'As a freelancer, finding quality clients is everything. This platform connected me with a fantastic company, and the direct messaging made communication seamless.',
+      avatarId: 'testimonial2',
+    },
+     {
+      name: 'Michael B.',
+      role: 'Startup Founder',
+      quote: 'Posting a job and getting qualified applicants within hours was a game-changer for our startup. The quality of talent on Jobzio is exceptional.',
+      avatarId: 'testimonial3',
+    }
+  ];
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -109,8 +131,58 @@ export default function Home() {
           </div>
         </div>
       </section>
+      
+      <section id="how-it-works" className="w-full py-16 md:py-24 bg-secondary">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold">How It Works</h2>
+            <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
+              Get started in just a few simple steps.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center relative">
+            {/* Dashed lines for larger screens */}
+            <div className="hidden md:block absolute top-1/2 left-0 w-full h-px -mt-3">
+              <div className="flex justify-around">
+                 <div className="w-1/4 border-t-2 border-dashed border-muted-foreground"></div>
+                 <div className="w-1/4 border-t-2 border-dashed border-muted-foreground"></div>
+                 <div className="w-1/4 border-t-2 border-dashed border-muted-foreground"></div>
+              </div>
+            </div>
 
-      <section id="featured-jobs" className="w-full py-16 md:py-24 bg-secondary">
+            <div className="flex flex-col items-center p-4">
+              <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground mb-4 z-10">
+                <UserPlus className="w-8 h-8" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Create Account</h3>
+              <p className="text-muted-foreground">Sign up as a freelancer or an employer to get started.</p>
+            </div>
+            <div className="flex flex-col items-center p-4">
+              <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground mb-4 z-10">
+                <FileText className="w-8 h-8" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Post or Find</h3>
+              <p className="text-muted-foreground">Employers post jobs. Freelancers find opportunities.</p>
+            </div>
+            <div className="flex flex-col items-center p-4">
+              <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground mb-4 z-10">
+                <Handshake className="w-8 h-8" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Collaborate</h3>
+              <p className="text-muted-foreground">Use our tools to communicate and manage your project.</p>
+            </div>
+            <div className="flex flex-col items-center p-4">
+              <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground mb-4 z-10">
+                <Award className="w-8 h-8" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Succeed</h3>
+              <p className="text-muted-foreground">Achieve your goals and grow your business or career.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="featured-jobs" className="w-full py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex justify-between items-center mb-8">
             <h2 className="text-3xl md:text-4xl font-bold">Featured Jobs</h2>
@@ -126,7 +198,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="top-freelancers" className="w-full py-16 md:py-24 bg-background">
+      <section id="top-freelancers" className="w-full py-16 md:py-24 bg-secondary">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex justify-between items-center mb-8">
             <h2 className="text-3xl md:text-4xl font-bold">Top Freelancers</h2>
@@ -141,6 +213,44 @@ export default function Home() {
           </div>
         </div>
       </section>
+      
+      <section id="testimonials" className="w-full py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold">Loved by Professionals</h2>
+            <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
+             Hear what our users are saying about their experience on Jobzio.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial) => {
+              const avatar = PlaceHolderImages.find(p => p.id === testimonial.avatarId);
+              return (
+                <Card key={testimonial.name} className="flex flex-col justify-between">
+                   <CardContent className="pt-6">
+                    <Quote className="w-8 h-8 text-primary mb-4" />
+                    <p className="text-muted-foreground mb-4 italic">"{testimonial.quote}"</p>
+                  </CardContent>
+                  <div className="flex items-center gap-4 p-6 pt-0">
+                    {avatar && (
+                        <Avatar>
+                            <AvatarImage src={avatar.imageUrl} alt={testimonial.name} data-ai-hint={avatar.imageHint} />
+                            <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                    )}
+                    <div>
+                      <h4 className="font-semibold">{testimonial.name}</h4>
+                      <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                    </div>
+                  </div>
+                </Card>
+              )
+            })}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
+
+    

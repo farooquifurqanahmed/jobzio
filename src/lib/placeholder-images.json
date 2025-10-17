@@ -95,6 +95,24 @@
       "description": "Collection of branding materials.",
       "imageUrl": "https://picsum.photos/seed/p3/600/400",
       "imageHint": "branding materials"
+    },
+    {
+      "id": "testimonial1",
+      "description": "Portrait of a female marketing director.",
+      "imageUrl": "https://picsum.photos/seed/t1/200/200",
+      "imageHint": "woman professional"
+    },
+    {
+      "id": "testimonial2",
+      "description": "Portrait of a male UI/UX designer.",
+      "imageUrl": "https://picsum.photos/seed/t2/200/200",
+      "imageHint": "man creative"
+    },
+    {
+      "id": "testimonial3",
+      "description": "Portrait of a startup founder.",
+      "imageUrl": "https://picsum.photos/seed/t3/200/200",
+      "imageHint": "person business"
     }
   ]
 }
