@@ -1,15 +1,32 @@
+
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Briefcase, Users, Bot, MessageSquare, ArrowRight } from 'lucide-react';
+import { Briefcase, Users, Bot, MessageSquare, ArrowRight, Search } from 'lucide-react';
 import { JobCard } from '@/components/job-card';
 import { FreelancerCard } from '@/components/freelancer-card';
 import { featuredJobs, topFreelancers } from '@/lib/placeholder-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Input } from '@/components/ui/input';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero');
+  const [searchQuery, setSearchQuery] = useState('');
+  const router = useRouter();
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/freelancers?q=${encodeURIComponent(searchQuery.trim())}`);
+    } else {
+      router.push('/freelancers');
+    }
+  };
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -24,12 +41,27 @@ export default function Home() {
             <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
               Jobzio connects innovative businesses with top-tier freelance talent. Post jobs, find experts, and collaborate seamlessly.
             </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                <Link href="/jobs">Find a Job</Link>
+            <div className="mt-8 max-w-xl mx-auto">
+              <form onSubmit={handleSearch} className="flex gap-2">
+                <div className="relative flex-grow">
+                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                   <Input
+                     type="search"
+                     placeholder="Search for skills, e.g. 'graphic designer'"
+                     className="w-full pl-10 h-12 text-base"
+                     value={searchQuery}
+                     onChange={(e) => setSearchQuery(e.target.value)}
+                   />
+                </div>
+                <Button type="submit" size="lg" className="h-12">Search</Button>
+              </form>
+            </div>
+            <div className="mt-4 flex flex-col sm:flex-row gap-4 justify-center">
+              <Button asChild size="lg" variant="link" className="text-foreground">
+                <Link href="/jobs">I'm looking for a job</Link>
               </Button>
-              <Button asChild size="lg" variant="secondary">
-                <Link href="/freelancers">Find Talent</Link>
+              <Button asChild size="lg" variant="link" className="text-foreground">
+                <Link href="/jobs/new">I want to hire</Link>
               </Button>
             </div>
           </div>
