@@ -18,9 +18,11 @@ export default function FreelancersPage() {
 
   const filteredFreelancers = useMemo(() => {
     return allFreelancers.filter((freelancer) => {
+      const lowerCaseSearchTerm = searchTerm.toLowerCase();
       const matchesSearchTerm =
-        freelancer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        freelancer.tagline.toLowerCase().includes(searchTerm.toLowerCase());
+        freelancer.name.toLowerCase().includes(lowerCaseSearchTerm) ||
+        freelancer.tagline.toLowerCase().includes(lowerCaseSearchTerm) ||
+        freelancer.skills.some(s => s.toLowerCase().includes(lowerCaseSearchTerm));
       
       const matchesSkill = skill === 'all' || freelancer.skills.includes(skill);
       
@@ -46,7 +48,7 @@ export default function FreelancersPage() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
                 type="search"
-                placeholder="Search by name or tagline..."
+                placeholder="Search by name, tagline, or skill..."
                 className="w-full pl-10"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
